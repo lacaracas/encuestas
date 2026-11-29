@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback a tu profesor · Instituto de Diseño de Caracas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter Tight',sans-serif;color:#231F20;background:#fff}
+html{scroll-behavior:smooth}
+a{color:#231F20}a:hover{color:#000}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::after{content:"";position:absolute;left:-0.06em;right:-0.06em;bottom:0.08em;height:0.42em;background:#FFFE00;z-index:-1}
+.wrap{max-width:1280px;margin:0 auto;padding-left:48px;padding-right:48px}
+.mono{margin:0;font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+
+/* --- HEADER Y NAVEGACIÓN --- */
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid #231F20}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;position:relative}
+.logo-link{display:flex;align-items:center;min-width:0;flex-shrink:1}
+.logo-img{height:30px;width:auto;max-width:100%;display:block}
+.nav-links{display:flex;gap:16px;align-items:center}
+
+/* Botón hamburguesa oculto en escritorio */
+.menu-toggle{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:0 14px;
+  border:2px solid #231F20;
+  background:#fff;
+  color:#231F20;
+  font-family:'Martian Mono',monospace;
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-weight:500;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:background .15s, color .15s;
+}
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"]{
+  background:#231F20;
+  color:#fff;
+}
+
+/* Estilo de botones de navegación */
+.nav-links a.lnk{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 2px solid #231F20;
+  background: #fff;
+  color: #231F20;
+  text-decoration: none;
+  font-family: 'Martian Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.nav-links a.lnk:hover{
+  text-decoration: none;
+  background: #231F20;
+  color: #fff;
+}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:#231F20;color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:background .15s}
+.btn:hover{background:#000;color:#FFFE00}
+.hero{padding-top:96px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px}
+.hero h1{margin:0;font-size:92px;line-height:.98;font-weight:800;letter-spacing:-0.035em;max-width:1100px}
+.hero p.lead{margin:0;font-size:22px;line-height:1.45;max-width:760px}
+#programas{background:#F4F4F2}
+.prog{padding-top:64px;padding-bottom:96px;display:flex;flex-direction:column;gap:32px}
+.list{display:flex;flex-direction:column;gap:16px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border:2px solid #231F20;text-decoration:none;color:#231F20;background:#fff;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 #231F20;color:#231F20}
+.card:hover .go{background:#FFFE00}
+.info{display:flex;align-items:center;flex-wrap:wrap;column-gap:20px;row-gap:6px}
+.dot{display:block;width:28px;height:28px;flex-shrink:0}
+.dot.b{border:2px solid #231F20}
+.name{font-size:30px;font-weight:700;line-height:1.05}
+.sub{font-size:16px;line-height:1.4}
+.go{display:inline-flex;align-items:center;padding:10px 16px;border:2px solid #231F20;font-weight:600;font-size:15px;white-space:nowrap;transition:background .15s}
+.tip{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding:28px 32px;border:2px dashed #231F20;background:#fff}
+.tip p.txt{margin:0;font-size:19px;line-height:1.45;flex:1;min-width:260px}
+.faq{padding-top:96px;padding-bottom:96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px}
+.faq h2{margin:20px 0 0;font-size:60px;line-height:1.02;font-weight:800;letter-spacing:-0.03em}
+details{border-top:2px solid #231F20;padding:22px 0}
+details:last-child{border-bottom:2px solid #231F20}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:22px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'Martian Mono',monospace;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{margin:14px 0 0;font-size:18px;line-height:1.5}
+footer{background:#FFFE00}
+footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer a{font-family:'Martian Mono',monospace;font-size:13px}
+
+/* --- RESPONSIVE MÓVIL --- */
+@media (max-width:720px){
+  .wrap{padding-left:20px;padding-right:20px}
+  nav{padding-top:12px;padding-bottom:12px;gap:12px}
+  .logo-img{height:22px}
+  .menu-toggle{display:inline-flex}
+
+  /* Menú desplegable */
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:calc(100% + 2px);
+    left:0;
+    right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+    padding:16px 20px 20px;
+    background:#fff;
+    border-bottom:2px solid #231F20;
+    box-shadow:0 8px 0 rgba(35,31,32,0.08);
+  }
+  .nav-links.is-open{
+    display:flex;
+  }
+  .nav-links a.lnk{
+    width:100%;
+    min-height:44px;
+    font-size:12px;
+  }
+
+  .hero{padding-top:64px;padding-bottom:56px}
+  .hero h1{font-size:48px}
+  .faq h2{font-size:38px}
+  .card{flex-direction:column;align-items:flex-start}
+  .name{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="wrap" aria-label="Navegación principal">
+  <a class="logo-link" href="#inicio" aria-label="Instituto de Diseño de Caracas, ir al inicio">
+    <img class="logo-img" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjM1LjQ0IDYwMCI+CiAgPGc+CiAgICA8Zz4KICAgICAgPGc+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI0MDQ0LjA2IDQuMyA0MDQ0LjA2IDM5OC41NiA0MjQxLjE2IDIwMS40NiA0NDM4LjMgMjAxLjQ2IDQ0MzguMyAxNDIuMyA0NjM1LjQ0IDE0Mi4zIDQ2MzUuNDQgNjMuNDQgNDQzOC4zIDYzLjQ0IDQ0MzguMyA0LjMgNDA0NC4wNiA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjQwNDQuMDYgNTk1LjcgNDI0MS4xNiA1OTUuNyA0MDQ0LjA2IDM5OC41NiA0MDQ0LjA2IDU5NS43Ij48L3BvbHlnb24+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI0MjQxLjE2IDM5OC41NiA0NDM4LjMyIDU5NS43IDQ2MzUuNDQgNTk1LjcgNDYzNS40NCAzOTguNTYgNDQzOC4zMiAzOTguNTYgNDMzOS43NCAzMDAgNDI0MS4xNiAzOTguNTYiPjwvcG9seWdvbj4KICAgICAgPC9nPgogICAgICA8Zz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjAgNC4zIDAgNTMuNDQgNDkuMTIgNTMuNDQgNDkuMTIgMjcwLjQyIDk4LjI4IDI3MC40MiA5OC4yOCA0LjMgMCA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cmVjdCB4PSI5MDcuNiIgeT0iNC4zIiB3aWR0aD0iNDkuMTQiIGhlaWdodD0iMjY2LjEyIj48L3JlY3Q+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI2NDUuMTQgNC4zIDY0NS4xNCA1My40NCA3MzIuMSA1My40NCA3MzIuMSAyNzAuNDIgNzgxLjI0IDI3MC40MiA3ODEuMjQgNTMuNDQgODY4LjIgNTMuNDQgODY4LjIgNC4zIDY0NS4xNCA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cGF0aCBkPSJNMTQ0MC41NiwxNTkuMmMwLDM2LjY2LTI5Ljc0LDY2LjM4LTY2LjQsNjYuMzhzLTY2LjM4LTI5LjcyLTY2LjM4LTY2LjM4VjQuM2gtNDkuMTZ2MTU0Ljg4YzAsNjMuODIwLDUxLjc0LDExNS41NDAsMTE1LjU0LDExNS41NDBzMTE1LjU0LTUxLjcyLDExNS41NC0xMTUuNTRWNC4zaC00OS4xNHYxNTQuOVoiPjwvcGF0aD4KICAgICAgICA8cG9seWdvbiBwb2ludHM9Ijk5Ni4xNiA0LjMgOTk2LjE2IDUzLjQ0IDEwODMuMTIgNTMuNDQgMTA4My4xMiAyNzAuNDIgMTEzMi4yNiAyNzAuNDIgMTEzMi4yNiA1My40NCAxMjE5LjIyIDUzLjQ0IDEyMTkuMjIgNC4zIDk5Ni4xNiA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjE1MjkuMSA0LjMgMTUyOS4xIDUzLjQ0IDE2MTYuMDYgNTMuNDQgMTYxNi4wNiAyNzAuNDQgMTY2NS4yMiAyNzAuNDQgMTY2NS4yMiA1My40NCAxNzUyLjE4IDUzLjQ0IDE3NTIuMTggNC4zIDE1MjkuMSA0LjMiPjwvcG9seWdvbj4KICAgICAgICA8cGF0aCBkPSJNMjA5NC43MiwyNDUuODZWMjguODhoNzkuODJjNTUuMywwLDEwMC4xMiw0NC44MiwxMDAuMTIsMTAwLjEydjE2Ljc2YzAsNTUuMjgtNDQuODIsMTAwLjEyLTEwMC4xMiwxMDAuMTJoLTc5Ljgydi0uMDJaTTIzMDEuNTYsMTQ1LjR2LTE2LjA2YzAtNjkuMDQtNTUuOTgtMTI1LjAyLTEyNS4wMi0xMjUuMDJoLTEwNi40djI2Ni4xaDEwNi40YzY5LjA2LDAsMTI1LjAyLTU1Ljk2LDEyNS4wMi0xMjUuMDIiPjwvcGF0aD4KICAgICAgICA8cmVjdCB4PSIyODI0LjI2IiB5PSI0LjMiIHdpZHRoPSI0OS4xNCIgaGVpZ2h0PSIyNjYuMTIiPjw
